@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+<h1> hello   <span th:text="${name}"></span></h1>
+<p>당신의 나이는 <span th:text="${age}"></span>세 이군요.</p>
+<div>hobbies</div>
+<ul>
+<!--    <li th:text="${hobbies[0]}"></li>-->
+<!--    <li th:text="${hobbies[1]}"></li>-->
+<!--    <li th:text="${hobbies[2]}"></li>-->
+<!--    <li th:text="${hobbies[3]}"></li>-->
+<!--    <li th:text="${hobbies[4]}"></li>-->
+    <li th:each="hobby:${hobbies}">
+        <span th:text="${hobby}"></span>
+        <span th:if="${hobby=='sport'}">{代表}</span>
+    </li>
+</ul>
+
+<p></p>
+</body>
+</html>
