@@ -45,8 +45,8 @@ class BlogApiControllerTest {
     @Test
     public void addArticle() throws Exception{
         // 준비 given : 데이터, 요청 URL
-        String title = "find";
-        String content = "find";
+        String title = "블로그1";
+        String content = "내용1";
 
         AddArticleRequest req = new AddArticleRequest(title, content);
         String reqBody = objectMapper.writeValueAsString(req);
@@ -63,7 +63,7 @@ class BlogApiControllerTest {
 
         List<Article> articles = blogRepository.findAll();
 
-        assertThat(articles.size()).isEqualTo(2);
+        assertThat(articles.size()).isEqualTo(8);
         assertThat(articles.get(0).getTitle()).isEqualTo(title);
         assertThat(articles.get(0).getContent()).isEqualTo(content);
 

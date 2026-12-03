@@ -57,6 +57,10 @@ public class BlogService {
         return blogRepository.save(article);
     }
 
+    public Article getId(Long id) {
+        return blogRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("not found: " + id));
+    }
 
 
 
